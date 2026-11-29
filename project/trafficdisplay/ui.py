@@ -98,7 +98,6 @@ class UI:
     label_brand_display_22: lv.label = None
     label_wifi_connection: lv.label = None
     wifi_status_indicator: lv.obj = None
-    wifi_connection_observer: lv.observer_t = None
     panel_line_tile: lv.obj = None
     container_paginator_tileview: lv.obj = None
 
@@ -299,10 +298,6 @@ class UI:
         )
         UI.label_wifi_connection, UI.wifi_status_indicator = \
             UI.build_wifi_status(UI.screen_traffic_display)
-        UI.wifi_connection_observer = Bindings.wifi_connected.add_observer(
-            UI.update_wifi_indicator,
-            None
-        )
         UI.panel_line_tile: lv.obj = UI.obj(
             UI.screen_traffic_display,
             Style.PANEL_LINE_TILE
@@ -1143,6 +1138,11 @@ class UI:
             Style.WIFI_STATUS_INDICATOR,
             remove_flags=lv.obj.FLAG.CLICKABLE | lv.obj.FLAG.SCROLLABLE
         )
+        Bindings.wifi_connected.add_observer_obj(
+            UI.update_wifi_indicator,
+            wifi_status_indicator,
+            None
+        )
 
         return label_wifi_connection, wifi_status_indicator
 
@@ -1153,7 +1153,8 @@ class UI:
     ):
         """Render the connection state published by Bindings."""
         color = Colors.ONLINE if subject.get_int() else Colors.OFFLINE
-        UI.wifi_status_indicator.set_style_bg_color(
+        wifi_status_indicator: lv.obj = observer.get_target_obj()
+        wifi_status_indicator.set_style_bg_color(
             lv.color_hex(color),
             lv.PART.MAIN
         )
