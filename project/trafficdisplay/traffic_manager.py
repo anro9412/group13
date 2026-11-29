@@ -17,20 +17,22 @@ class TrafficManager:
 
     @staticmethod
     def init(container_departures: lv.obj, container_journey: lv.obj = None):
+        """ Initialize TrafficManager, observers and automatic uppdates."""
         TrafficManager.container_departures = container_departures
         TrafficManager.container_journey = container_journey
-
+        # Updates departures based on selected transport_type
         TrafficManager.dropdown_type_selected_observer = \
             Bindings.transport_type_selected_text_bare.add_observer(
                 TrafficManager.initialize_dropdown_stop_items,
                 None
             )
+        #  Fetch and display departures when the update signal changes.
         TrafficManager.dropdown_stop_signal_observer = \
             Bindings.dropdown_stop_signal.add_observer(
                 TrafficManager.update_container_departures,
                 None
             )
-
+        #  Triggers an automatic signal_update every 60 seconds.
         TrafficManager.dropdown_stop_signal_timer = \
         lv.timer_create(
             TrafficManager.incite_dropdown_stop_signal,
@@ -43,9 +45,13 @@ class TrafficManager:
         observer: lv.observer_t,
         subject: lv.subject_t
     ):
+        """Is a Static method which retrieves the stops, filters and sorts them,
+           then updates the dropdown_stop_option based on the selected
+           transport_type."""
         options_text = ""
         options_list: list[str] = []
         transport_type = subject.get_string().upper()
+        #  Use BOAT instead of FERRY to match the Trafiklab's data.
         if transport_type == "FERRY":
             transport_type = "BOAT"
 
@@ -55,10 +61,13 @@ class TrafficManager:
         stop_text_bare = Bindings.stop_selected_text_bare.get_string().lower()
         found_stop_index = 0
 
+        #  Go through stops and sort them in alphabetical order
         for id_combined in sorted(
             traffic_stops,
             key=lambda id_combined: traffic_stops[id_combined]["stop"].lower()
         ):
+            #  show all stops IF 'ALL' is selected, otherwise
+            #  display the specific stops based on the selected transport_type.
             if transport_type == "ALL" or \
             transport_type in traffic_stops[id_combined]["transport_modes"]:
                 options_list.append(
@@ -74,6 +83,7 @@ class TrafficManager:
 
         options_text = ("\n").join(options_list)
 
+        # Update the selected_index and dropdown_stop options.
         Bindings.stop_selected_index_new.set_int(found_stop_index)
         Bindings.dropdown_stop_options_text.copy_string(options_text)
 
@@ -82,10 +92,11 @@ class TrafficManager:
         observer: lv.observer_t,
         subject: lv.subject_t
     ):
+        """ Is a static_method which fetch and displays departures for the
+            selected stop and trasport type."""
         index = Bindings.stop_selected_index.get_int()
         transport_type_selected: str = \
             Bindings.transport_type_selected_text_bare.get_string().lower()
-
         scroll_y_position = TrafficManager.container_departures.get_scroll_y()
         TrafficManager.container_departures.clean()
 
@@ -93,9 +104,11 @@ class TrafficManager:
             return
 
         stop_selected_dict = TrafficManager.dropdown_stop_options[index]
+        # Get the selected stop_id to request departures from Trafiklab.
         combined_id = next(iter(stop_selected_dict.keys()))
         parent_id, child_id = combined_id.split(":")
 
+        #  Fetch and format the departure data.
         departures_data: list[dict] = TrafiklabAPI.get_data(parent_id)
         departures = TrafiklabAPI.format_all_departures(departures_data)
 
@@ -108,6 +121,9 @@ class TrafficManager:
             platform: str | None = departure.get("platform")
             train_number: str | None = departure.get("train_number")
 
+            #  IF 'ALL' selected, displays all transport_type departures
+            #  otherwise, displays only the departures for the selected
+            #  transport_type
             if transport_type_selected == "all" or \
                 transport_type_selected == transport_type:
                 UI.container_departures_add_row(
@@ -124,6 +140,7 @@ class TrafficManager:
 
     @staticmethod
     def incite_dropdown_stop_signal(timer: lv.timer_t):
+        """Updating departures every 60 seconds."""
         Bindings.dropdown_stop_signal.set_int(
             1 - Bindings.dropdown_stop_signal.get_int()
     )
