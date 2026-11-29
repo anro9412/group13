@@ -45,6 +45,8 @@ class Bindings:
         Bindings.dropdown_stop_signal <-- Signals the class TrafficManager to
             trigger its observer to call
             TrafficManager.update_container_departures method.
+        Bindings.wifi_connected <-- Stores whether the device is connected
+            to Wi-Fi.
     ```
     """
     # Declare and assign Bindings attributes with None
@@ -75,6 +77,8 @@ class Bindings:
 
     dropdown_stop_signal: lv.subject_t = None
 
+    wifi_connected: lv.subject_t = None
+
     @staticmethod
     def init():
         """
@@ -97,6 +101,7 @@ class Bindings:
         Bindings.transport_type_and_stop_selected_text = lv.subject_t()
         Bindings.dropdown_stop_options_text = lv.subject_t()
         Bindings.dropdown_stop_signal = lv.subject_t()
+        Bindings.wifi_connected = lv.subject_t()
 
         Bindings.load_saved_settings()
 
@@ -205,6 +210,9 @@ class Bindings:
         # initialize Bindings.dropdown_stop_signal to hold integer values, set
         # its value to 0
         Bindings.dropdown_stop_signal.init_int(0)
+
+        # Initialize wifi_connected as a non-persistent connection state.
+        Bindings.wifi_connected.init_int(0)
 
     @staticmethod
     def save_to_default_settings() -> None | Exception:

@@ -15,6 +15,7 @@ from trafficdisplay.settings import Settings
 from trafficdisplay.bindings import Bindings
 from trafficdisplay.ui import UI
 from trafficdisplay.traffic_manager import TrafficManager
+from trafficdisplay.wifi_status import WiFiStatus
 
 
 class Application:
@@ -49,6 +50,7 @@ class Application:
 
         Bindings.init()
         screen_traffic_display: lv.screen = UI.init()
+        WiFiStatus.init(self.station)
         TrafficManager.init(UI.container_departures)
 
         return screen_traffic_display

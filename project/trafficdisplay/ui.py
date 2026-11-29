@@ -4,6 +4,7 @@ from .image import Image
 from .style import Style
 from .bindings import Bindings
 from .event import Event
+from .colors import Colors
 
 
 class UI:
@@ -24,6 +25,8 @@ class UI:
     |__ image_logo
     |__ label_brand_traffic_22
     |__ label_brand_display_22
+    |__ label_wifi_connection
+    |__ wifi_status_indicator
     |__ panel_line_tile
     |__ container_paginator_tileview
     |   |__ button_paginator_tileview_home
@@ -93,6 +96,9 @@ class UI:
     image_logo: lv.image = None
     label_brand_traffic_22: lv.label = None
     label_brand_display_22: lv.label = None
+    label_wifi_connection: lv.label = None
+    wifi_status_indicator: lv.obj = None
+    wifi_connection_observer: lv.observer_t = None
     panel_line_tile: lv.obj = None
     container_paginator_tileview: lv.obj = None
 
@@ -172,8 +178,10 @@ class UI:
     # tileview_traffic_display <-- tile_settings <-- ...
     label_heading_settings: lv.label = None
     label_subheading_settings: lv.label = None
+
     button_refresh_data: lv.button = None
     label_refresh_data: lv.label = None
+    
     button_save_to_default: lv.button = None  # button_save_to_default <-- ...
     label_save_to_default: lv.label = None  # ... <-- label_save_to_default
 
@@ -203,6 +211,8 @@ class UI:
         |__ image_logo
         |__ label_brand_traffic_22
         |__ label_brand_display_22
+        |__ label_wifi_connection
+        |__ wifi_status_indicator
         |__ panel_line_tile
         |__ container_paginator_tileview
         |   |__ button_paginator_tileview_home
@@ -286,6 +296,12 @@ class UI:
             UI.screen_traffic_display,
             "Display",
             Style.LABEL_BRAND_DISPLAY_22
+        )
+        UI.label_wifi_connection, UI.wifi_status_indicator = \
+            UI.build_wifi_status(UI.screen_traffic_display)
+        UI.wifi_connection_observer = Bindings.wifi_connected.add_observer(
+            UI.update_wifi_indicator,
+            None
         )
         UI.panel_line_tile: lv.obj = UI.obj(
             UI.screen_traffic_display,
@@ -1108,6 +1124,38 @@ class UI:
             button_paginator_tileview_home,
             button_paginator_tileview_departures,
             button_paginator_tileview_settings
+        )
+
+    @staticmethod
+    def build_wifi_status(parent: lv.obj) -> tuple[lv.label, lv.obj]:
+        """Build the persistent Wi-Fi status label and circular indicator."""
+        label_wifi_connection = UI.label(
+            parent,
+            "WiFi Connection",
+            Style.LABEL_WIFI_CONNECTION
+        )
+        label_wifi_connection.remove_flag(
+            lv.obj.FLAG.CLICKABLE | lv.obj.FLAG.SCROLLABLE
+        )
+
+        wifi_status_indicator = UI.obj(
+            parent,
+            Style.WIFI_STATUS_INDICATOR,
+            remove_flags=lv.obj.FLAG.CLICKABLE | lv.obj.FLAG.SCROLLABLE
+        )
+
+        return label_wifi_connection, wifi_status_indicator
+
+    @staticmethod
+    def update_wifi_indicator(
+        observer: lv.observer_t,
+        subject: lv.subject_t
+    ):
+        """Render the connection state published by Bindings."""
+        color = Colors.ONLINE if subject.get_int() else Colors.OFFLINE
+        UI.wifi_status_indicator.set_style_bg_color(
+            lv.color_hex(color),
+            lv.PART.MAIN
         )
 
     @staticmethod

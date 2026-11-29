@@ -12,6 +12,8 @@ class Style:
     LABEL_BRAND_DISPLAY_48: lv.style_t = None
     LABEL_BRAND_TRAFFIC_22: lv.style_t = None
     LABEL_BRAND_DISPLAY_22: lv.style_t = None
+    LABEL_WIFI_CONNECTION: lv.style_t = None
+    WIFI_STATUS_INDICATOR: lv.style_t = None
     CIRCLE_INITIALS: lv.style_t = None
     LABEL_INITIALS_LETTER: lv.style_t = None
     CIRCLE_INITIALS_FIRST: lv.style_t = None
@@ -165,6 +167,32 @@ class Style:
         Style.LABEL_BRAND_DISPLAY_22.set_text_font(Fonts.figtree_semibold_22)
         Style.LABEL_BRAND_DISPLAY_22.set_text_opa(lv.OPA.COVER)
         Style.LABEL_BRAND_DISPLAY_22.set_text_color(lv.color_hex(Colors.TEXT_RED))
+
+        Style.LABEL_WIFI_CONNECTION = Style.create_style_object()
+        Style.LABEL_WIFI_CONNECTION.set_align(lv.ALIGN.TOP_LEFT)
+        Style.LABEL_WIFI_CONNECTION.set_x(450)
+        Style.LABEL_WIFI_CONNECTION.set_y(22)
+        Style.LABEL_WIFI_CONNECTION.set_width(100)
+        Style.LABEL_WIFI_CONNECTION.set_height(18)
+        Style.LABEL_WIFI_CONNECTION.set_pad_all(0)
+        Style.LABEL_WIFI_CONNECTION.set_bg_opa(lv.OPA.TRANSP)
+        Style.LABEL_WIFI_CONNECTION.set_text_align(lv.TEXT_ALIGN.RIGHT)
+        Style.LABEL_WIFI_CONNECTION.set_text_font(Fonts.figtree_semibold_12)
+        Style.LABEL_WIFI_CONNECTION.set_text_opa(lv.OPA.COVER)
+        Style.LABEL_WIFI_CONNECTION.set_text_color(lv.color_hex(Colors.TEXT_WHITE))
+
+        Style.WIFI_STATUS_INDICATOR = Style.create_style_object()
+        Style.WIFI_STATUS_INDICATOR.set_align(lv.ALIGN.TOP_LEFT)
+        Style.WIFI_STATUS_INDICATOR.set_x(560)
+        Style.WIFI_STATUS_INDICATOR.set_y(25)
+        Style.WIFI_STATUS_INDICATOR.set_width(12)
+        Style.WIFI_STATUS_INDICATOR.set_height(12)
+        Style.WIFI_STATUS_INDICATOR.set_radius(6)
+        Style.WIFI_STATUS_INDICATOR.set_pad_all(0)
+        Style.WIFI_STATUS_INDICATOR.set_shadow_opa(lv.OPA.TRANSP)
+        Style.WIFI_STATUS_INDICATOR.set_bg_opa(lv.OPA.COVER)
+        Style.WIFI_STATUS_INDICATOR.set_bg_color(lv.color_hex(Colors.OFFLINE))
+        Style.WIFI_STATUS_INDICATOR.set_border_opa(lv.OPA.TRANSP)
 
         Style.CIRCLE_INITIALS = Style.create_style_object()
         Style.CIRCLE_INITIALS.set_align(lv.ALIGN.LEFT_MID)
