@@ -56,6 +56,7 @@ class Style:
 
     BUTTON_PAGINATOR_TILEVIEW: lv.style_t = None
     BUTTON_PAGINATOR_TILEVIEW_CHECKED: lv.style_t = None
+    BUTTON_REFRESH_DATA: lv.style_t = None
     BUTTON_SAVE_TO_DEFAULT: lv.style_t = None
     BUTTON_RESET_TO_DEFAULT: lv.style_t = None
     BUTTON_SAVE_AND_RESET_PRESSED: lv.style_t = None
@@ -616,6 +617,20 @@ class Style:
         Style.BUTTON_PAGINATOR_TILEVIEW_CHECKED = Style.create_style_object()
         Style.BUTTON_PAGINATOR_TILEVIEW_CHECKED.set_transform_width(6)
         Style.BUTTON_PAGINATOR_TILEVIEW_CHECKED.set_bg_color(lv.color_hex(Colors.TEXT_WHITE))
+
+        Style.BUTTON_REFRESH_DATA = Style.create_style_object()
+        Style.BUTTON_REFRESH_DATA.set_align(lv.ALIGN.TOP_LEFT)
+        Style.BUTTON_REFRESH_DATA.set_x(312)
+        Style.BUTTON_REFRESH_DATA.set_y(78)
+        Style.BUTTON_REFRESH_DATA.set_width(64)
+        Style.BUTTON_REFRESH_DATA.set_height(30)
+        Style.BUTTON_REFRESH_DATA.set_radius(15)
+        Style.BUTTON_REFRESH_DATA.set_shadow_opa(lv.OPA.TRANSP)
+        Style.BUTTON_REFRESH_DATA.set_bg_opa(lv.OPA.COVER)
+        Style.BUTTON_REFRESH_DATA.set_bg_color(lv.color_hex(Colors.BACKGROUND_PANEL))
+        Style.BUTTON_REFRESH_DATA.set_border_opa(lv.OPA.COVER)
+        Style.BUTTON_REFRESH_DATA.set_border_width(1)
+        Style.BUTTON_REFRESH_DATA.set_border_color(lv.color_hex(Colors.BORDER))
 
         Style.BUTTON_SAVE_TO_DEFAULT = Style.create_style_object()
         Style.BUTTON_SAVE_TO_DEFAULT.set_align(lv.ALIGN.TOP_LEFT)

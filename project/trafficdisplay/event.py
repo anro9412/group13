@@ -158,6 +158,13 @@ class Event:
         UI.dropdown_stop.send_event(lv.EVENT.VALUE_CHANGED, None)
 
     @staticmethod
+    def button_refresh_clicked(event: lv.event_t):
+        """Trigger the departure update observer to fetch fresh data."""
+        Bindings.dropdown_stop_signal.set_int(
+            1 - Bindings.dropdown_stop_signal.get_int()
+        )
+
+    @staticmethod
     def dropdown_arrow_rotation(event: lv.event_t):
         """dropdown_arrow_rotation is an Event method, which gets triggered
         when the dropdown gets opened up or closed down by the user.

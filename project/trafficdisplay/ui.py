@@ -70,6 +70,8 @@ class UI:
         |__ tile_settings
             |__ label_heading_settings
             |__ label_subheading_settings
+            |__ button_refresh_data
+            |   |__ label_refresh_data
             |__ button_save_to_default
             |   |__ label_save_to_default
             |__ button_reset_to_default
@@ -170,6 +172,8 @@ class UI:
     # tileview_traffic_display <-- tile_settings <-- ...
     label_heading_settings: lv.label = None
     label_subheading_settings: lv.label = None
+    button_refresh_data: lv.button = None
+    label_refresh_data: lv.label = None
     button_save_to_default: lv.button = None  # button_save_to_default <-- ...
     label_save_to_default: lv.label = None  # ... <-- label_save_to_default
 
@@ -245,6 +249,8 @@ class UI:
             |__ tile_settings
                 |__ label_heading_settings
                 |__ label_subheading_settings
+                |__ button_refresh_data
+                |   |__ label_refresh_data
                 |__ button_save_to_default
                 |   |__ label_save_to_default
                 |__ button_reset_to_default
@@ -553,6 +559,12 @@ class UI:
             UI.tile_settings,
             "Preferences for this session",
             Style.LABEL_SUBHEADING
+        )
+
+        # tile_settings <-- button_refresh_data <-- ...
+        UI.button_refresh_data, UI.label_refresh_data = \
+        UI.build_button_refresh(
+            UI.tile_settings
         )
 
         # tile_settings <-- button_save_to_default <-- ...
@@ -1097,6 +1109,31 @@ class UI:
             button_paginator_tileview_departures,
             button_paginator_tileview_settings
         )
+
+    @staticmethod
+    def build_button_refresh(parent: lv.obj) -> tuple[lv.button, lv.label]:
+        """Build the button that manually refreshes departure data."""
+        lv_button, lv_label = UI.button(
+            parent,
+            "Refresh",
+            (
+                Style.BUTTON_REFRESH_DATA,
+                Style.BUTTON_SAVE_AND_RESET_PRESSED
+            ),
+            Style.LABEL_SAVE_AND_RESET,
+            (
+                lv.PART.MAIN,
+                lv.PART.MAIN | lv.STATE.PRESSED
+            )
+        )
+
+        lv_button.add_event_cb(
+            Event.button_refresh_clicked,
+            lv.EVENT.CLICKED,
+            None
+        )
+
+        return lv_button, lv_label
 
     @staticmethod
     def build_button_save(parent: lv.obj) -> tuple[lv.button, lv.label]:
