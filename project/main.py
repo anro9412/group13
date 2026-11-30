@@ -1,3 +1,10 @@
+"""Application entry point for the traffic display.
+
+Initializes the board, connects to Wi-Fi, creates the LVGL interface, and
+starts the application. If startup fails, the error is shown on the display
+and written to the serial monitor.
+"""
+
 import sys
 import time
 import lvgl as lv
@@ -19,7 +26,17 @@ from trafficdisplay.wifi_status import WiFiStatus
 
 
 class Application:
+    """Manage board initialization, Wi-Fi connection, and UI startup.
+
+    The application is instantiated when this module is executed.
+    """
+
     def __init__(self):
+        """Initialize the board and create the traffic display application.
+
+        Sets up the display refresh timer, attempts to connect to Wi-Fi,
+        initializes the UI, and reports that startup is complete.
+        """
         self.display = self.touch = self.handler = None
         self.display, self.touch, self.handler = start_board()
         self.station = self.connect_wifi()
@@ -31,6 +48,19 @@ class Application:
         log("student application ready")
 
     def create_ui(self):
+        """Configure resources and initialize all parts of the traffic display.
+
+        Registers the filesystem driver, initializes fonts, images, styles,
+        settings, bindings, Wi-Fi status, and traffic data, then returns the
+        active traffic display screen.
+
+        Returns:
+            lv.screen: The LVGL screen used for the traffic display.
+
+        Raises:
+            OSError: If a settings initialization error other than a missing
+                file is encountered.
+        """
         import fs_driver
         self.fs_drv = lv.fs_drv_t()
         fs_driver.fs_register(self.fs_drv, 'S')
@@ -61,6 +91,10 @@ class Application:
 
         Wait for at most 15 seconds so startup can continue even when the network
         is unavailable; the returned object can still report later connectivity.
+
+        Returns:
+            network.WLAN or None: The configured Wi-Fi station, or None if
+            network setup raises an OSError.
         """
         try:
             station = network.WLAN(network.STA_IF)
@@ -77,7 +111,15 @@ class Application:
 
     @staticmethod
     def show_error(error):
-        """Function: Shows startup errors on the display when possible."""
+        """Show a startup error on the active LVGL screen.
+
+        Args:
+            error: The exception that caused startup to fail.
+
+        Display rendering errors are intentionally ignored, while the original
+        startup exception is handled and re-raised by the module entry-point
+        block below.
+        """
         try:
             screen = lv.screen_active()
             screen.clean()
