@@ -476,7 +476,7 @@ class UI:
         # panel_information_home <-- label_version
         UI.label_version: lv.label = UI.label(
             UI.panel_information_home,
-            "v1.0.12",
+            "v5.0",
             Style.LABEL_VERSION
         )
 
