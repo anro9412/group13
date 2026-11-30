@@ -33,7 +33,7 @@ class TrafiklabAPI:
             #  Transform JSON response to a python dictionary.
             data = response.json()
 
-            #  Returns list of dictionary for all departures.
+            #  Returns a list of dictionaries for all departures.
             return data["departures"]
 
         finally:
@@ -118,9 +118,9 @@ class TrafiklabAPI:
         """format_departure is a static method that uses a dictionary
         containing information about a specific departure from Trafiklab
         and creates a departure dictionary containing time in [hh:mm],
-        line for bus or train name, platform, destination transport_type
+        line for bus or train name, platform, destination, transport_type
         using previously defined functions. It also checks for delays
-        and converts them from seconds into minutes. It retrives train_number
+        and converts them from seconds into minutes. It retrieves train_number
         if transport_type is train and returns the formatted departure so
         it matches the format used by the class TrafficManager."""
 
@@ -136,11 +136,11 @@ class TrafiklabAPI:
         if platform:
             departure["platform"] = platform
 
-        #  Get destination from the route dict and clean up potential duplicates
-        #  and add it to the departure dict.
+        #  Get destination from the route dict and clean up potential
+        # duplicates and add it to the departure dict.
         departure["destination"] = TrafiklabAPI.clean_destination(route.get("direction"))
 
-        #  Get delay for transports in seconds or 0 if delay doesn't exists
+        #  Get delay for transports in seconds or 0 if delay doesn't exist
         #  and assign it to variable delay.
         delay = transport_type.get("delay") or 0
 
@@ -168,7 +168,7 @@ class TrafiklabAPI:
 
     @staticmethod
     def format_all_departures(departures: list) -> list:
-        """Format all departures is a static method that takes a list
+        """format_all_departures is a static method that takes a list
         of departures from Trafiklab and iterates through
         each departure. It checks if the departure is not canceled
         and that the transport_type is of bus, train or ferry. It then uses
@@ -197,14 +197,14 @@ class TrafiklabAPI:
     def _get_data_list():
         """_get_data_list is a static method intended for internal use.
         It gets a list of stops from Trafiklab and iterates through each
-        stop to check its position using latitud and langtitud coordinates,
+        stop to check its position using latitude and longtitude coordinates,
         in order to identify stops located within a specific area in
-        Karlskrona. It also controls that the stop_groups is of type
+        Karlskrona. It also controls that the stop_groups are of type
         RIKSHALLPLATS. When a match is found, it prints the information about
         the stop_groups. Finally it returns the list of stops and closes the
         response from Trafiklab.
 
-        _get_data_list() was used to when constructing the factory
+        _get_data_list() was used when constructing the factory
         traffic_stops_settings (Settings.traffic_stops_dict), which is used
         within Traffic Display.
         """
