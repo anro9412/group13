@@ -4,9 +4,9 @@ from secrets import TRAFIKLAB_API_KEY
 
 
 class TrafiklabAPI:
-    """TrafiklabAPI is static class that is resposible for loading
+    """TrafiklabAPI is static class that is responsible for loading
     departure and stop information data from Trafiklab using an API key.
-    It also formats the data so it can be used by within traffic_display_UI.
+    It also formats the data so it can be used by the TrafficManager class.
 
     Methods:
     ```
@@ -21,7 +21,7 @@ class TrafiklabAPI:
     ```
     """
     @staticmethod
-    def get_data(stop_id):
+    def get_data(stop_id) -> list[dict] | None:
         """ get_data is a static method which fetches departures data
         from Trafiklab for the selected stop."""
         #  Create the url using the selected stop ID.
@@ -33,7 +33,7 @@ class TrafiklabAPI:
             #  Transform JSON response to a python dictionary.
             data = response.json()
 
-            #  Return a list of departures.
+            #  Returns dictionary of all departures.
             return data["departures"]
 
         finally:
@@ -82,7 +82,7 @@ class TrafiklabAPI:
         information about a specific departure from Trafiklab
         and returns the platform designation corresponding to the key
         realtime_platform.
-        IF realtime_platform is missing, use the scheduled_platfrom instead."""
+        IF realtime_platform is missing, use the scheduled_platform instead."""
         #  Get realtime_platform.
         platform = transport_type.get("realtime_platform")
 
@@ -119,10 +119,10 @@ class TrafiklabAPI:
         containing information about a specific departure from Trafiklab
         and creates a departure dictionary containing time in [hh:mm],
         line for bus or train name, platform, destination transport_type
-        using previuosly defined functions. It also checks for delays
+        using previously defined functions. It also checks for delays
         and converts them from seconds into minutes. It retrives train_number
         if transport_type is train and returns the formatted departure so
-        it matches the UI."""
+        it matches the format used by the class TrafficManager."""
 
         route = transport_type["route"]
 
@@ -130,21 +130,29 @@ class TrafiklabAPI:
             "time": transport_type["scheduled"][11:16],
             "line": TrafiklabAPI.get_line(transport_type)
         }
-        #  Get 
+        #  Get the platform from the transport_type dict and add it
+        #  to the departure dict if it exists.
         platform = TrafiklabAPI.get_platform(transport_type)
         if platform:
             departure["platform"] = platform
 
+        #  Get destination from the route dict and clean up potential duplicates
+        #  and add it to the departure dict.
         departure["destination"] = TrafiklabAPI.clean_destination(route.get("direction"))
 
+        #  Get delay for transports in seconds or 0 if delay doesn't exists
+        #  and assign it to variable delay.
         delay = transport_type.get("delay") or 0
 
-        # Convert delays of at least 60 seconds into minutes.
+        #  Convert delays of at least 60 seconds into minutes and add it to
+        #  the departure dict.
         if delay >= 60:
             departure["delayMins"] = delay // 60
 
+        #  Get the transport_type and add it to the departure dict.
         departure["kind"] = TrafiklabAPI.get_kind(transport_type)
 
+        #  IF the selected transport_type is train
         if TrafiklabAPI.get_kind(transport_type) == "train":
             # Get the train number from the trip's technical_number.
             trip = transport_type.get("trip") or {}
@@ -169,10 +177,16 @@ class TrafiklabAPI:
 
         result = []
 
+        #  FOR departure in departures list
         for transport_type in departures:
+            #  IF departure is not canceled
             if not transport_type.get("canceled"):
+                #  Get departure transport type
                 kind = TrafiklabAPI.get_kind(transport_type)
 
+                #  IF transport type is bus, train or ferry
+                #  format the departure to work with the TrafficManager class
+                #  and add it to the result list.
                 if kind == "bus" or kind == "train" or kind == "ferry":
                     departure = TrafiklabAPI.format_departure(transport_type)
                     result.append(departure)
@@ -186,9 +200,12 @@ class TrafiklabAPI:
         stop to check its position using latitud and langtitud coordinates,
         in order to identify stops located within a specific area in
         Karlskrona. It also controls that the stop_groups is of type
-        RIKSHALLPLATS. When a match is found, it prints information about the
-        stop_groups. Finally it returns the list of stops and closes the 
-        response from Trafiklab."""
+        RIKSHALLPLATS. Finally it returns the list of stops and closes the
+        response from Trafiklab.
+
+        _get_data_list() was used to create factory traffic_stops_settings
+        (Settings.traffic_stops_dict), which is used within Traffic Display.
+        """
 
         url = "https://realtime-api.trafiklab.se/v1/stops/list"
         response = requests.get(url + "?key=" + TRAFIKLAB_API_KEY)
