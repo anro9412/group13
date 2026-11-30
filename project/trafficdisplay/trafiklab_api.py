@@ -200,11 +200,13 @@ class TrafiklabAPI:
         stop to check its position using latitud and langtitud coordinates,
         in order to identify stops located within a specific area in
         Karlskrona. It also controls that the stop_groups is of type
-        RIKSHALLPLATS. Finally it returns the list of stops and closes the
+        RIKSHALLPLATS. When a match is found, it prints the information about
+        the stop_groups. Finally it returns the list of stops and closes the
         response from Trafiklab.
 
-        _get_data_list() was used to create factory traffic_stops_settings
-        (Settings.traffic_stops_dict), which is used within Traffic Display.
+        _get_data_list() was used to when constructing the factory
+        traffic_stops_settings (Settings.traffic_stops_dict), which is used
+        within Traffic Display.
         """
 
         url = "https://realtime-api.trafiklab.se/v1/stops/list"
