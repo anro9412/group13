@@ -7,6 +7,7 @@ from .trafiklab_api import TrafiklabAPI
 
 
 class TrafficManager:
+
     container_departures: lv.obj = None
     container_journey: lv.obj = None
     dropdown_type_selected_observer: lv.observer_t = None

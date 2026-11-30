@@ -4,7 +4,7 @@ from secrets import TRAFIKLAB_API_KEY
 
 
 class TrafiklabAPI:
-    """TrafiklabAPI is static class that is responsible for loading
+    """TrafiklabAPI is a static class that is responsible for loading
     departure and stop information data from Trafiklab using an API key.
     It also formats the data so it can be used by the TrafficManager class.
 
@@ -21,7 +21,7 @@ class TrafiklabAPI:
     ```
     """
     @staticmethod
-    def get_data(stop_id) -> list[dict] | None:
+    def get_data(stop_id) -> list[dict]:
         """ get_data is a static method which fetches departures data
         from Trafiklab for the selected stop."""
         #  Create the url using the selected stop ID.
@@ -33,7 +33,7 @@ class TrafiklabAPI:
             #  Transform JSON response to a python dictionary.
             data = response.json()
 
-            #  Returns dictionary of all departures.
+            #  Returns list of dictionary for all departures.
             return data["departures"]
 
         finally:
@@ -47,7 +47,7 @@ class TrafiklabAPI:
         #  Get transport_type from Trafiklab and change it to lowercase.
         kind = transport_type["route"]["transport_mode"].lower()
 
-        #  Change 'ferry' to 'boat' to match the UI.
+        #  Change 'boat' to 'ferry' to match the Traffic Display usage.
         if kind == "boat":
             kind = "ferry"
         return kind
@@ -59,19 +59,19 @@ class TrafiklabAPI:
 
         #  Get the route data from trafiklab
         route = transport_type["route"]
-        #  Get line number, and use " " IF its missing.
-        line = route.get("designation") or " "
+        #  Get line number, and use "" IF it's missing.
+        line = route.get("designation") or ""
 
-        # Use shorter names for trains: 'Krös' for Kröståg
-        # and 'Öst' for Öresundståg
+        # Use shorter names for trains: 'Krös' instead of 'Krösatåg'
+        # and 'Öst' instead of Öresundståg
         if TrafiklabAPI.get_kind(transport_type) == "train":
-            name = route.get("name") or " "
+            name = route.get("name") or ""
             if "Krösatåg" in name:
                 line = "Krös"
             elif "Karlskrona - Kristianstad - Malmö" in name:
                 line = "Öst"
 
-            #  otherwise use the original route name
+            #  Otherwise use the original route name
             else:
                 line = name or line
         return str(line)
