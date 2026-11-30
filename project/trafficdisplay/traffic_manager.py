@@ -17,10 +17,10 @@ class TrafficManager:
 
     @staticmethod
     def init(container_departures: lv.obj, container_journey: lv.obj = None):
-        """ Initialize TrafficManager, observers and automatic uppdates."""
+        """Initialize TrafficManager, observers and automatic uppdates."""
         TrafficManager.container_departures = container_departures
         TrafficManager.container_journey = container_journey
-        # Updates departures based on selected transport_type
+        # Update departures based on selected transport_type
         TrafficManager.dropdown_type_selected_observer = \
             Bindings.transport_type_selected_text_bare.add_observer(
                 TrafficManager.initialize_dropdown_stop_items,
@@ -46,8 +46,8 @@ class TrafficManager:
         subject: lv.subject_t
     ):
         """Is a Static method which retrieves the stops, filters and sorts them,
-           then updates the dropdown_stop_option based on the selected
-           transport_type."""
+        then updates the dropdown_stop_option based on the selected
+        transport_type."""
         options_text = ""
         options_list: list[str] = []
         transport_type = subject.get_string().upper()
@@ -92,8 +92,8 @@ class TrafficManager:
         observer: lv.observer_t,
         subject: lv.subject_t
     ):
-        """ Is a static_method which fetch and displays departures for the
-            selected stop and trasport type."""
+        """Is a static_method which fetch and displays departures for the
+        selected stop and trasport type."""
         index = Bindings.stop_selected_index.get_int()
         transport_type_selected: str = \
             Bindings.transport_type_selected_text_bare.get_string().lower()
@@ -104,11 +104,11 @@ class TrafficManager:
             return
 
         stop_selected_dict = TrafficManager.dropdown_stop_options[index]
-        # Get the selected stop_id to request departures from Trafiklab.
+        #  G
         combined_id = next(iter(stop_selected_dict.keys()))
         parent_id, child_id = combined_id.split(":")
 
-        #  Fetch and format the departure data.
+        #  Get and format the departure data.
         departures_data: list[dict] = TrafiklabAPI.get_data(parent_id)
         departures = TrafiklabAPI.format_all_departures(departures_data)
 
