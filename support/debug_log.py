@@ -3,10 +3,10 @@
 import time
 
 
-LOG_PATH: str = "/debug.log"
+LOG_PATH = "/debug.log"
 
 
-def reset_log() -> None:
+def reset_log():
     try:
         with open(LOG_PATH, "w") as stream:
             stream.write("[BOOT] diagnostic log started\n")
@@ -14,7 +14,7 @@ def reset_log() -> None:
         pass
 
 
-def log(message: str) -> None:
+def log(message):
     line = "[%010d] %s" % (time.ticks_ms(), message)
     print(line)
     try:

@@ -2,7 +2,6 @@ import lvgl as lv
 
 from .bindings import Bindings
 
-
 class WiFiStatus:
     station = None
     timer: lv.timer_t = None

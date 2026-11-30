@@ -4,7 +4,7 @@ import time
 import lvgl as lv
 
 
-def init(self) -> None:
+def init(self):
     buf = self._param_buf
     mv = self._param_mv
 
