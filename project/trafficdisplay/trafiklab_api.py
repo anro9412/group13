@@ -4,9 +4,9 @@ from secrets import TRAFIKLAB_API_KEY
 
 
 class TrafiklabAPI:
-    """TrafiklabAPI is static class that is resposible for fetching
-    departure and stop information from Trafiklab using an API key.
-    It also formats the data so it can be used by the traffic_display_UI.
+    """TrafiklabAPI is static class that is resposible for loading
+    departure and stop information data from Trafiklab using an API key.
+    It also formats the data so it can be used by within traffic_display_UI.
 
     Methods:
     ```
@@ -26,11 +26,11 @@ class TrafiklabAPI:
         from Trafiklab for the selected stop."""
         #  Create the url using the selected stop ID.
         url = "https://realtime-api.trafiklab.se/v1/departures/" + str(stop_id)
-        #  Sends a request to Trafiklab using the API key.
+        #  request departure data from Trafiklab using the created API key.
         response = requests.get(url + "?key=" + TRAFIKLAB_API_KEY)
 
         try:
-            #  Converts JSON response into a python data.
+            #  Transform JSON response to a python dictionary.
             data = response.json()
 
             #  Return a list of departures.
@@ -42,12 +42,12 @@ class TrafiklabAPI:
     @staticmethod
     def get_kind(transport_type: dict) -> str:
         """get_kind is a static method that returns the
-        transport_type: bus, train or ferry."""
+        transport_type (bus, train or ferry)."""
 
-        #  Get transport mode from Trafiklab and convert it to lowercase.
+        #  Get transport_type from Trafiklab and change it to lowercase.
         kind = transport_type["route"]["transport_mode"].lower()
 
-        #  Convert 'ferry' to 'boat' to match the UI.
+        #  Change 'ferry' to 'boat' to match the UI.
         if kind == "boat":
             kind = "ferry"
         return kind
@@ -59,10 +59,11 @@ class TrafiklabAPI:
 
         #  Get the route data from trafiklab
         route = transport_type["route"]
-        #  Get line number, if missing use space.
+        #  Get line number, and use " " IF its missing.
         line = route.get("designation") or " "
 
-        # Use shorter names for Kröståg and Öresundståg
+        # Use shorter names for trains: 'Krös' for Kröståg
+        # and 'Öst' for Öresundståg
         if TrafiklabAPI.get_kind(transport_type) == "train":
             name = route.get("name") or " "
             if "Krösatåg" in name:
@@ -78,13 +79,14 @@ class TrafiklabAPI:
     @staticmethod
     def get_platform(transport_type: dict) -> "str | None":
         """get_platform is a static method that uses a dictionary containing
-        information about a specific departure and returns the platform
-        designation corresponding to the key realtime_platform.
+        information about a specific departure from Trafiklab
+        and returns the platform designation corresponding to the key
+        realtime_platform.
         IF realtime_platform is missing, use the scheduled_platfrom instead."""
         #  Get realtime_platform.
         platform = transport_type.get("realtime_platform")
 
-        #  Use scheduled platform if realtime data is missing.
+        #  Use scheduled_platform if realtime_platform is missing.
         if not platform:
             platform = transport_type.get("scheduled_platform")
 
@@ -128,7 +130,7 @@ class TrafiklabAPI:
             "time": transport_type["scheduled"][11:16],
             "line": TrafiklabAPI.get_line(transport_type)
         }
-
+        #  Get 
         platform = TrafiklabAPI.get_platform(transport_type)
         if platform:
             departure["platform"] = platform
@@ -151,7 +153,7 @@ class TrafiklabAPI:
             # Use the route designation, IF the train_number is missing.
             if not number:
                 number = route.get("designation") or ""
-            #  Convert train_number to string.
+            #  Change train_number from integer into string.
             departure["train_number"] = str(number)
 
         return departure
@@ -161,9 +163,9 @@ class TrafiklabAPI:
         """Format all departures is a static method that takes a list
         of departures from Trafiklab and iterates through
         each departure. It checks if the departure is not canceled
-        and that the transport_type is bus, train or ferry. It then uses
-        format_departure() to format each departure, adds it to a new list
-        and returns the formatted list."""
+        and that the transport_type is of bus, train or ferry. It then uses
+        format_departure() to format each departure and adds it to a new list,
+        then returns the formatted list."""
 
         result = []
 
@@ -180,13 +182,13 @@ class TrafiklabAPI:
     @staticmethod
     def _get_data_list():
         """_get_data_list is a static method intended for internal use.
-        It retrieves a list of stops from Trafiklab and iterates through each
+        It gets a list of stops from Trafiklab and iterates through each
         stop to check its position using latitud and langtitud coordinates,
         in order to identify stops located within a specific area in
         Karlskrona. It also controls that the stop_groups is of type
         RIKSHALLPLATS. When a match is found, it prints information about the
-        stop_groups. Finally it returns the complete list of stops and closes
-        the response from Trafiklab."""
+        stop_groups. Finally it returns the list of stops and closes the 
+        response from Trafiklab."""
 
         url = "https://realtime-api.trafiklab.se/v1/stops/list"
         response = requests.get(url + "?key=" + TRAFIKLAB_API_KEY)
