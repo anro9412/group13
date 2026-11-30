@@ -22,7 +22,7 @@ class TrafiklabAPI:
     """
     @staticmethod
     def get_data(stop_id) -> list[dict]:
-        """ get_data is a static method which fetches departures data
+        """ get_data is a static method which fetches departure data
         from Trafiklab for the selected stop."""
         #  Create the url using the selected stop ID.
         url = "https://realtime-api.trafiklab.se/v1/departures/" + str(stop_id)
@@ -57,7 +57,7 @@ class TrafiklabAPI:
         """get_line is a static method which fetches line_number
         for bus or train name."""
 
-        #  Get the route data from trafiklab
+        #  Get the route data from Trafiklab
         route = transport_type["route"]
         #  Get line number, and use "" IF it's missing.
         line = route.get("designation") or ""
@@ -197,7 +197,7 @@ class TrafiklabAPI:
     def _get_data_list():
         """_get_data_list is a static method intended for internal use.
         It gets a list of stops from Trafiklab and iterates through each
-        stop to check its position using latitude and longtitude coordinates,
+        stop to check its position using latitude and longitude coordinates,
         in order to identify stops located within a specific area in
         Karlskrona. It also controls that the stop_groups are of type
         RIKSHALLPLATS. When a match is found, it prints the information about
@@ -222,7 +222,7 @@ class TrafiklabAPI:
 
                 while not found and index < len(area["stops"]):
                     stop = area["stops"][index]
-                    #  Check longtitud, latitud and stop_groups
+                    #  Check longitude, latitude and stop_groups
                     if 56.146381 < stop["lat"] < 56.230882 and \
                             15.559490 < stop["lon"] < 15.693203 and \
                             area["area_type"] == "RIKSHALLPLATS":
