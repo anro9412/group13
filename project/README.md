@@ -135,7 +135,7 @@ Saved setting survives restart and boot up on the saved settings.
 
 ## Troubleshooting 
 
-## The screen is black
+### The screen is black
 Open PlatformIO Monitor after resetting. Startup errors are printed at 115200
 baud and also stored as `/debug.log` on the device.
 
