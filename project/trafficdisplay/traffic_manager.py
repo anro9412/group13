@@ -9,17 +9,17 @@ from .trafiklab_api import TrafiklabAPI
 class TrafficManager:
     """
     TrafficManager is a static class that holds responsibility for which stop
-    options and departures that are shown within Traffic Display.
+    options and departures are shown within Traffic Display.
     It gets the available stops from Settings.traffic_stops_dict. With the
     TrafiklabAPI class, it gets its currently available departures for the
     selected stop. It also uses the UI class to update UI.container_departures
-    with its currently available departures. It uses bindings to get and
+    with its currently available departures. It uses the Bindings to get and
     update current settings configurations, but also to trigger its observers.
 
     Attribute information:
     ```
-        container_departures: lv.obj <-- contains currently used available
-            departures.
+        container_departures: lv.obj <-- contains currently available
+            departure items.
         container_journey: lv.obj <-- PLACEHOLDER for future updates.
         dropdown_type_selected_observer: lv.observer_t <-- from
             Bindings.transport_type_selected_text_bare, to update stop options.
