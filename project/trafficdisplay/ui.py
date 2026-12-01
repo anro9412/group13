@@ -56,7 +56,6 @@ class UI:
         |       |   |   |__ label_initials_fifth
         |       |   |__ label_group_num
         |       |__ label_version
-        |       |__ label_trafiklab_disclaimer
         |__ tile_departures
         |   |__ label_heading_departures
         |   |__ label_subheading_departures
@@ -86,6 +85,7 @@ class UI:
             |   |__ dropdown_type_icon
             |__ dropdown_stop
                 |__ dropdown_stop_icon
+            |__ label_trafiklab_disclaimer
     ```
     """
     # Hierarchy sorted by parents
@@ -145,6 +145,8 @@ class UI:
 
     # tile_home <-- panel_information_home <-- label_version
     label_version: lv.label = None
+
+    # tile_settings <-- label_trafiklab_disclaimer
     label_trafiklab_disclaimer: lv.label = None
 
     # tileview_traffic_display <-- tile_departures
@@ -243,7 +245,6 @@ class UI:
             |       |   |   |__ label_initials_fifth
             |       |   |__ label_group_num
             |       |__ label_version
-            |       |__ label_trafiklab_disclaimer
             |__ tile_departures
             |   |__ label_heading_departures
             |   |__ label_subheading_departures
@@ -273,6 +274,7 @@ class UI:
                 |   |__ dropdown_type_icon
                 |__ dropdown_stop
                     |__ dropdown_stop_icon
+            |__ label_trafiklab_disclaimer
         ```
         """
         # Initialization of UI elements
@@ -482,11 +484,6 @@ class UI:
             "v5.0",
             Style.LABEL_VERSION
         )
-        UI.label_trafiklab_disclaimer: lv.label = UI.label(
-            UI.panel_information_home,
-            "Live data provided by Trafiklab",
-            Style.LABEL_TRAFIKLAB_DISCLAIMER
-        )
 
         # tileview_traffic_display <-- tile_departures <-- ...
         UI.tile_departures: lv.obj = UI.tile(
@@ -618,6 +615,12 @@ class UI:
         # tileview_traffic_display <-- tile_settings <-- dropdown_stop <-- ...
         UI.dropdown_stop, UI.dropdown_stop_icon = UI.build_dropdown_stop(
             UI.tile_settings
+        )
+
+        UI.label_trafiklab_disclaimer: lv.label = UI.label(
+            UI.tile_settings,
+            "Data provided by Trafiklab",
+            Style.LABEL_TRAFIKLAB_DISCLAIMER
         )
 
         # Initialize dropdown_stop_observer, so UI.dropdown_stop options can

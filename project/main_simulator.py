@@ -379,14 +379,15 @@ class Style:
         Style.LABEL_TRAFIKLAB_DISCLAIMER = Style.create_style_object()
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_align(lv.ALIGN.TOP_LEFT)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_x(24)
-        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_y(258)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_y(390)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_width(300)
-        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_height(24)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_height(20)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_bg_opa(lv.OPA.TRANSP)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_align(lv.TEXT_ALIGN.LEFT)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_font(Fonts.inter_light_12)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_letter_space(-1)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_opa(lv.OPA.COVER)
-        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_color(lv.color_hex(Colors.ARROW))
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_color(lv.color_hex(Colors.BORDER))
 
         Style.LABEL_TIME = Style.create_style_object()
         Style.LABEL_TIME.set_align(lv.ALIGN.TOP_LEFT)
@@ -2292,6 +2293,8 @@ class UI:
 
     label_group_num: lv.label = None
     label_version: lv.label = None
+
+    # tile_settings <-- label_trafiklab_disclaimer
     label_trafiklab_disclaimer: lv.label = None
 
     tile_departures: lv.obj = None
@@ -2514,11 +2517,6 @@ class UI:
             "v1.0.12",
             Style.LABEL_VERSION
         )
-        UI.label_trafiklab_disclaimer: lv.label = UI.label(
-            UI.panel_information_home,
-            "Live data provided by Trafiklab",
-            Style.LABEL_TRAFIKLAB_DISCLAIMER
-        )
 
         UI.tile_departures: lv.obj = UI.tile(
             UI.tileview_traffic_display, 1, 0, lv.DIR.HOR
@@ -2631,6 +2629,11 @@ class UI:
 
         UI.dropdown_stop, UI.dropdown_stop_icon = UI.build_dropdown_stop(
             UI.tile_settings
+        )
+        UI.label_trafiklab_disclaimer: lv.label = UI.label(
+            UI.tile_settings,
+            "Data provided by Trafiklab",
+            Style.LABEL_TRAFIKLAB_DISCLAIMER
         )
         UI.dropdown_stop_observer_initialize()
 
