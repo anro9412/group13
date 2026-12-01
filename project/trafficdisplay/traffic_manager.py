@@ -30,7 +30,7 @@ class TrafficManager:
             departure elements every 60 seconds.
         dropdown_stop_options: "list[dict[str, list[str]]]" <-- keeps an
             indexed reference within a list to each element of information
-            about the UI.dropdown_stop options, which are currently in use.
+            about the UI.dropdown_stop options which are currently in use.
     ```
     """
     container_departures: lv.obj = None
