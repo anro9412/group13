@@ -56,6 +56,7 @@ class UI:
         |       |   |   |__ label_initials_fifth
         |       |   |__ label_group_num
         |       |__ label_version
+        |       |__ label_trafiklab_disclaimer
         |__ tile_departures
         |   |__ label_heading_departures
         |   |__ label_subheading_departures
@@ -144,6 +145,7 @@ class UI:
 
     # tile_home <-- panel_information_home <-- label_version
     label_version: lv.label = None
+    label_trafiklab_disclaimer: lv.label = None
 
     # tileview_traffic_display <-- tile_departures
     tile_departures: lv.obj = None
@@ -241,6 +243,7 @@ class UI:
             |       |   |   |__ label_initials_fifth
             |       |   |__ label_group_num
             |       |__ label_version
+            |       |__ label_trafiklab_disclaimer
             |__ tile_departures
             |   |__ label_heading_departures
             |   |__ label_subheading_departures
@@ -478,6 +481,11 @@ class UI:
             UI.panel_information_home,
             "v5.0",
             Style.LABEL_VERSION
+        )
+        UI.label_trafiklab_disclaimer: lv.label = UI.label(
+            UI.panel_information_home,
+            "Live data provided by Trafiklab",
+            Style.LABEL_TRAFIKLAB_DISCLAIMER
         )
 
         # tileview_traffic_display <-- tile_departures <-- ...

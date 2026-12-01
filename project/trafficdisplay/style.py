@@ -33,6 +33,7 @@ class Style:
     LABEL_BY: lv.style_t = None
     LABEL_NAMES: lv.style_t = None
     LABEL_VERSION: lv.style_t = None
+    LABEL_TRAFIKLAB_DISCLAIMER: lv.style_t = None
     LABEL_TIME: lv.style_t = None
     LABEL_LINE: lv.style_t = None
     LABEL_DESTINATION: lv.style_t = None
@@ -328,6 +329,18 @@ class Style:
         Style.LABEL_VERSION.set_text_font(Fonts.inter_light_12)
         Style.LABEL_VERSION.set_text_opa(lv.OPA.COVER)
         Style.LABEL_VERSION.set_text_color(lv.color_hex(Colors.ARROW))
+
+        Style.LABEL_TRAFIKLAB_DISCLAIMER = Style.create_style_object()
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_align(lv.ALIGN.TOP_LEFT)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_x(24)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_y(258)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_width(300)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_height(24)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_bg_opa(lv.OPA.TRANSP)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_align(lv.TEXT_ALIGN.LEFT)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_font(Fonts.inter_light_12)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_opa(lv.OPA.COVER)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_text_color(lv.color_hex(Colors.ARROW))
 
         Style.LABEL_TIME = Style.create_style_object()
         Style.LABEL_TIME.set_align(lv.ALIGN.TOP_LEFT)
