@@ -29,7 +29,7 @@ class TrafficManager:
         dropdown_stop_signal_timer: lv.timer_t <-- to trigger update of
             departure elements every 60 seconds.
         dropdown_stop_options: "list[dict[str, list[str]]]" <-- keeps an
-            indexed reference within a list to each information about the
+            indexed reference within a list to element of information about the
             UI.dropdown_stop options, which are currently in use.
     ```
     """
