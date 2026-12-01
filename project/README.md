@@ -12,11 +12,19 @@ Your README file should include the at least the following sections:
 This part should give a general introduction to your project. Briefly describe your
 project:
 - **What the system does**
-The system allows users to select their preferred mode of transportation and choose a departure stop. 
+The system allows users to select their preferred mode of transportation, choose a departure
+stop and view real-time departure information.
+
 - **What problem it solves**
-Knowing when and where different modes of transportation depart. 
+The system helps users to monitor when and where different transport types like
+buses, trains and ferries depart in the Karlskrona area. It also gives easy access to real-time
+live information including departure time, line for buses and track for train, delays,
+destination and available transport types. It also updates the departure information every
+60 seconds. 
+
 - **What technologies it uses**
-LILYGO ESP32, touchscreen, Trafiklab API, PlatformIO, Micropython, LVGL, Wi-Fi. 
+LILYGO ESP32, touchscreen, Trafiklab Realtime API, PlatformIO, MicroPython, LVGL, Wi-Fi.
+
 - **What the main functionality is**
 Help a user understand what their transportation alternatives are. 
 ## Getting started

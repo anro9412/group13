@@ -98,7 +98,8 @@ class TrafiklabAPI:
 
     @staticmethod
     def clean_destination(value: "str | None") -> str:
-        """Trim a destination and remove a duplicated phrase joined by a separator."""
+        """Trim a destination and remove a duplicated phrase joined by a
+        separator."""
         destination = (value or "").strip()
         # Test the recognized joiners and split only when both sides are identical.
         # This avoids altering legitimate destination names that contain punctuation.
