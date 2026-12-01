@@ -333,7 +333,7 @@ class Style:
         Style.LABEL_TRAFIKLAB_DISCLAIMER = Style.create_style_object()
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_align(lv.ALIGN.TOP_LEFT)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_x(24)
-        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_y(258)
+        Style.LABEL_TRAFIKLAB_DISCLAIMER.set_y(224)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_width(300)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_height(24)
         Style.LABEL_TRAFIKLAB_DISCLAIMER.set_bg_opa(lv.OPA.TRANSP)
