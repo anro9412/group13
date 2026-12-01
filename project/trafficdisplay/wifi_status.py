@@ -2,7 +2,10 @@ import lvgl as lv
 
 from .bindings import Bindings
 
+
 class WiFiStatus:
+    """Keeps track of the device's Wi-Fi connection and updates
+    the UI accordingly."""
     station = None
     timer: lv.timer_t = None
 

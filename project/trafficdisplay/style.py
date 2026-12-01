@@ -4,6 +4,8 @@ from .colors import Colors
 
 
 class Style:
+    """Manages and initializes shared LVGL styles."""
+
     TILEVIEW_TRAFFIC_DISPLAY: lv.style_t = None
     SCROLLBAR_TRANSPARENT: lv.style_t = None
     LABEL_HEADING: lv.style_t = None
@@ -83,27 +85,35 @@ class Style:
 
     @staticmethod
     def create_style_object() -> lv.style_t:
+        """Create and initialize an LVGL style object."""
         new_style = lv.style_t()
         new_style.init()
         return new_style
 
     @staticmethod
     def init():
+        """Initialize the shared LVGL styles used throughout the interface."""
+        # Set the main screen background and hide its scrollbar.
         Style.TILEVIEW_TRAFFIC_DISPLAY = Style.create_style_object()
         Style.TILEVIEW_TRAFFIC_DISPLAY.set_bg_color(lv.color_hex(Colors.BACKGROUND))
         Style.SCROLLBAR_TRANSPARENT = Style.create_style_object()
+        # set_opa applies transparency to the whole object; TRANSP hides it.
         Style.SCROLLBAR_TRANSPARENT.set_opa(lv.OPA.TRANSP)
 
+        # Style the home and page headings, branding, and Wi-Fi status.
         Style.LABEL_HEADING = Style.create_style_object()
+        # Align anchors the label; x/y offset it and width/height set its bounds.
         Style.LABEL_HEADING.set_align(lv.ALIGN.TOP_LEFT)
         Style.LABEL_HEADING.set_x(24)
         Style.LABEL_HEADING.set_y(72)
         Style.LABEL_HEADING.set_width(552)
         Style.LABEL_HEADING.set_height(32)
         Style.LABEL_HEADING.set_pad_all(0)
+        # Background opacity affects the fill, not the text.
         Style.LABEL_HEADING.set_bg_opa(lv.OPA.TRANSP)
         Style.LABEL_HEADING.set_text_align(lv.TEXT_ALIGN.LEFT)
         Style.LABEL_HEADING.set_text_font(Fonts.figtree_semibold_22)
+        # COVER renders text fully opaque; text opacity is separate from fill.
         Style.LABEL_HEADING.set_text_opa(lv.OPA.COVER)
         Style.LABEL_HEADING.set_text_color(lv.color_hex(Colors.TEXT_WHITE))
 
@@ -194,12 +204,15 @@ class Style:
         Style.WIFI_STATUS_INDICATOR.set_bg_color(lv.color_hex(Colors.OFFLINE))
         Style.WIFI_STATUS_INDICATOR.set_border_opa(lv.OPA.TRANSP)
 
+        # Style the contributor initials and group information.
         Style.CIRCLE_INITIALS = Style.create_style_object()
         Style.CIRCLE_INITIALS.set_align(lv.ALIGN.LEFT_MID)
         Style.CIRCLE_INITIALS.set_width(20)
         Style.CIRCLE_INITIALS.set_height(20)
+        # OPA._20 makes the circle's background about 20% opaque.
         Style.CIRCLE_INITIALS.set_bg_opa(lv.OPA._20)
         Style.CIRCLE_INITIALS.set_border_opa(lv.OPA.TRANSP)
+        # Padding is inner spacing; radius rounds the circle's corners.
         Style.CIRCLE_INITIALS.set_pad_all(0)
         Style.CIRCLE_INITIALS.set_radius(100)
 
@@ -267,6 +280,7 @@ class Style:
         Style.LABEL_GROUP_NUM.set_text_opa(lv.OPA.COVER)
         Style.LABEL_GROUP_NUM.set_text_color(lv.color_hex(Colors.TEXT_WHITE))
 
+        # Style home-page instructions, credits, version, and table headings.
         Style.LABEL_SWIPE = Style.create_style_object()
         Style.LABEL_SWIPE.set_align(lv.ALIGN.TOP_MID)
         Style.LABEL_SWIPE.set_x(0)
@@ -363,6 +377,7 @@ class Style:
         Style.LABEL_POS.set_text_opa(lv.OPA.COVER)
         Style.LABEL_POS.set_text_color(lv.color_hex(Colors.TYPE))
 
+        # Style the time, line, destination, and platform in departure rows.
         Style.LABEL_TIME_ITEM = Style.create_style_object()
         Style.LABEL_TIME_ITEM.set_align(lv.ALIGN.LEFT_MID)
         Style.LABEL_TIME_ITEM.set_x(25)
@@ -464,6 +479,7 @@ class Style:
         Style.LABEL_POS_ITEM.set_text_opa(lv.OPA.COVER)
         Style.LABEL_POS_ITEM.set_text_color(lv.color_hex(Colors.ARROW))
 
+        # Style the selected stop and transport labels.
         Style.LABEL_LOCATION_ICON = Style.create_style_object()
         Style.LABEL_LOCATION_ICON.set_align(lv.ALIGN.CENTER)
         Style.LABEL_LOCATION_ICON.set_x(0)
@@ -531,6 +547,7 @@ class Style:
         Style.LABEL_STOP.set_text_opa(lv.OPA.COVER)
         Style.LABEL_STOP.set_text_color(lv.color_hex(Colors.ARROW))
 
+        # Style the information panels, dividers, and location panel.
         Style.PANEL_INFORMATION = Style.create_style_object()
         Style.PANEL_INFORMATION.set_align(lv.ALIGN.TOP_LEFT)
         Style.PANEL_INFORMATION.set_x(24)
@@ -539,9 +556,11 @@ class Style:
         Style.PANEL_INFORMATION.set_height(290)
         Style.PANEL_INFORMATION.set_pad_all(0)
         Style.PANEL_INFORMATION.set_radius(10)
+        # Clip child content to rounded corners; COVER makes the panel fill solid.
         Style.PANEL_INFORMATION.set_clip_corner(True)
         Style.PANEL_INFORMATION.set_bg_opa(lv.OPA.COVER)
         Style.PANEL_INFORMATION.set_bg_color(lv.color_hex(Colors.BACKGROUND_PANEL))
+        # Border opacity, width, and color control the panel outline.
         Style.PANEL_INFORMATION.set_border_opa(lv.OPA.COVER)
         Style.PANEL_INFORMATION.set_border_color(lv.color_hex(Colors.BORDER))
 
@@ -598,6 +617,7 @@ class Style:
         Style.PANEL_LOCATION.set_border_opa(lv.OPA.COVER)
         Style.PANEL_LOCATION.set_border_color(lv.color_hex(Colors.TYPE))
 
+        # Style save/reset dialogs, action buttons, and their labels.
         Style.PANEL_MESSAGE_BOX_SAVE = Style.create_style_object()
         Style.PANEL_MESSAGE_BOX_SAVE.set_align(lv.ALIGN.CENTER)
         # Style.PANEL_MESSAGE_BOX_SAVE.set_width(lv.SIZE_CONTENT)
@@ -713,6 +733,7 @@ class Style:
         Style.LABEL_SAVE_AND_RESET.set_text_opa(lv.OPA.COVER)
         Style.LABEL_SAVE_AND_RESET.set_text_color(lv.color_hex(Colors.TEXT_WHITE))
 
+        # Style the main dropdowns, their selected states, and indicators.
         Style.DROPDOWN_TYPE_MAIN = Style.create_style_object()
         Style.DROPDOWN_TYPE_MAIN.set_align(lv.ALIGN.TOP_LEFT)
         Style.DROPDOWN_TYPE_MAIN.set_x(24)
@@ -796,8 +817,10 @@ class Style:
         Style.DROPDOWN_ARROW.set_text_color(lv.color_hex(Colors.TEXT_WHITE))
 
         Style.ROTATION_180 = Style.create_style_object()
+        # LVGL rotation uses tenths of a degree; 1800 is 180 degrees.
         Style.ROTATION_180.set_transform_rotation(1800)
 
+        # Style layout containers and the logo image.
         Style.CONTAINER_GROUP_INFO = Style.create_style_object()
         Style.CONTAINER_GROUP_INFO.set_align(lv.ALIGN.TOP_LEFT)
         Style.CONTAINER_GROUP_INFO.set_x(10)
@@ -810,6 +833,7 @@ class Style:
 
         Style.CONTAINER_PAGINATOR_TILEVIEW = Style.create_style_object()
         Style.CONTAINER_PAGINATOR_TILEVIEW.set_align(lv.ALIGN.TOP_MID)
+        # Flex layout arranges children in a row with even spacing.
         Style.CONTAINER_PAGINATOR_TILEVIEW.set_layout(lv.LAYOUT.FLEX)
         Style.CONTAINER_PAGINATOR_TILEVIEW.set_flex_flow(lv.FLEX_FLOW.ROW)
         Style.CONTAINER_PAGINATOR_TILEVIEW.set_flex_main_place(lv.FLEX_ALIGN.SPACE_EVENLY)

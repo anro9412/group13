@@ -1,4 +1,16 @@
 class QueueArray:
+    """
+    QueueArray is an instance-based class, which is used within Traffic
+    Display by the Event class to hold queues of message boxes that are closed
+    after a certain time duration.
+
+    It's a class which uses adaptable limited arrays to represent a queue data
+    structure, and hence follows the FIFO principle.
+
+    The QueueArray code was provided by one of the project group members from
+    their earlier practice assignments from DV1682 lp4 VT26 Algoritmer och
+    datastrukturer - Campus, and remains unchanged (excluding this docstring).
+    """
     def __init__(self) -> None:
         self.__capacity = 10
         self.__elements = [None] * self.__capacity
