@@ -7,7 +7,20 @@ from .trafiklab_api import TrafiklabAPI
 
 
 class TrafficManager:
+    """
+    TrafficManager is a static class
 
+    Attributes:
+    ```
+        container_departures: lv.obj
+        container_journey: lv.obj
+        dropdown_type_selected_observer: lv.observer_t
+        dropdown_stop_signal_observer: lv.observer_t
+        dropdown_stop_signal_timer: lv.timer_t
+        dropdown_stop_options: "list[dict[str, list[str]]]"
+    ```
+
+    """
     container_departures: lv.obj = None
     container_journey: lv.obj = None
     dropdown_type_selected_observer: lv.observer_t = None
