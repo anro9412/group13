@@ -135,6 +135,10 @@ Saved setting survives restart and boot up on the saved settings.
 
 ## Troubleshooting 
 
+## The screen is black
+Open PlatformIO Monitor after resetting. Startup errors are printed at 115200
+baud and also stored as `/debug.log` on the device.
+
 ### Wi-Fi does not connect 
 - Check the network name and password in `project/secrets.py`. 
 - Use a supported network or hotspot. 
@@ -145,6 +149,9 @@ Saved setting survives restart and boot up on the saved settings.
 - Check that the Trafiklab API key in `project/secrets.py` is correct. 
 - Use the manual refresh button to request updated departure data. 
 - Inspect PlatformIO Monitor for error messages.
+
+## Quality Assurance
+See [Quality_assurance.md] for the project's quality assurance documentation.
 
 ## Features
 - [x] US1.1: As a user, I want to see a starting screen displaying the project name, current program version, group number, and members' names. 
