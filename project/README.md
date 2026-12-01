@@ -11,10 +11,14 @@ Your README file should include the at least the following sections:
 ## Introduction
 This part should give a general introduction to your project. Briefly describe your
 project:
-- What the system does
-- What problem it solves
-- What technologies it uses (ESP32, touchscreen, API, PlatformIO)
-- What the main functionality is
+- **What the system does**
+The system allows users to select their preferred mode of transportation and choose a departure stop. 
+- **What problem it solves**
+Knowing when and where different modes of transportation depart. 
+- **What technologies it uses**
+LILYGO ESP32, touchscreen, Trafiklab API, PlatformIO, Micropython, LVGL, Wi-Fi. 
+- **What the main functionality is**
+Help a user understand what their transportation alternatives are. 
 ## Getting started
 This section should guide a new developer through the steps of how to set up the
 project and install the dependencies they need to start developing.
