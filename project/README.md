@@ -1,7 +1,4 @@
-Your README file should include the at least the following sections:
 ## Introduction
-This part should give a general introduction to your project. Briefly describe your
-project:
 - **What the system does**
 The system allows users to select their preferred mode of transportation and choose a departure stop. 
 - **What problem it solves**
