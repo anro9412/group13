@@ -13,7 +13,7 @@ class TrafficManager:
     It gets the available stops from Settings.traffic_stops_dict. With the
     TrafiklabAPI class, it gets its currently available departures for the
     selected stop. It also uses the UI class to update UI.container_departures
-    with its currently available departures. It uses the Bindings to get and
+    with its currently available departures. It uses Bindings to get and
     update current settings configurations, but also to trigger its observers.
 
     Attribute information:
@@ -26,11 +26,11 @@ class TrafficManager:
         dropdown_stop_signal_observer: lv.observer_t <-- from
             Bindings.dropdown_stop_signal, to update departure elements within
             UI.container_departures.
-        dropdown_stop_signal_timer: lv.timer_t <-- to trigger update of
+        dropdown_stop_signal_timer: lv.timer_t <-- to trigger updates of
             departure elements every 60 seconds.
         dropdown_stop_options: "list[dict[str, list[str]]]" <-- keeps an
-            indexed reference within a list to element of information about the
-            UI.dropdown_stop options, which are currently in use.
+            indexed reference within a list to each element of information
+            about the UI.dropdown_stop options, which are currently in use.
     ```
     """
     container_departures: lv.obj = None
