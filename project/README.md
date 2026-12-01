@@ -37,7 +37,7 @@ Help a user understand what their transportation alternatives are.
 - PlatformIO extension for Visual Studio Code 
 
 - Trafiklab-API key for Trafiklab realtime APIs 	
-   - *Visit TRAFIKLAB for more information.* 
+   - *Visit [TRAFIKLAB](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/) for more information.* 
 
 - Wi-Fi with internet connection 
 
