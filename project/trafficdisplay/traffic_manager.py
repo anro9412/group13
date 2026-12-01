@@ -10,7 +10,7 @@ class TrafficManager:
     """
     TrafficManager is a static class that holds responsibility for which stop
     options and departures that are shown within Traffic Display.
-    It gets the available stops from settings.traffic_stops_dict. With the
+    It gets the available stops from Settings.traffic_stops_dict. With the
     TrafiklabAPI class, it gets its currently available departures for the
     selected stop. It also uses the UI class to update UI.container_departures
     with its currently available departures. It uses bindings to get and
@@ -20,7 +20,7 @@ class TrafficManager:
     ```
         container_departures: lv.obj <-- contains currently used available
             departures.
-        container_journey: lv.obj <-- STAKEHOLDER for future updates.
+        container_journey: lv.obj <-- PLACEHOLDER for future updates.
         dropdown_type_selected_observer: lv.observer_t <-- from
             Bindings.transport_type_selected_text_bare, to update stop options.
         dropdown_stop_signal_observer: lv.observer_t <-- from
@@ -28,8 +28,8 @@ class TrafficManager:
             UI.container_departures.
         dropdown_stop_signal_timer: lv.timer_t <-- to trigger update of
             departure elements every 60 seconds.
-        dropdown_stop_options: "list[dict[str, list[str]]]" <-- keeps a
-            reference with index within a list to information about
+        dropdown_stop_options: "list[dict[str, list[str]]]" <-- keeps an
+            indexed reference within a list to each information about the
             UI.dropdown_stop options, which are currently in use.
     ```
     """
