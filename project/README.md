@@ -1,9 +1,8 @@
 # PA1484 – Software Development: Traffic Display
 ## TRAFIKLAB Data attribution 
-
 Traffic Display uses data given from *[TRAFIKLAB](https://www.trafiklab.se/api/our-apis/trafiklab-realtime-apis/)* APIs. 
-
 License *[Trafiklab APIs CC-BY 4.0 license](https://creativecommons.org/licenses/by/4.0/legalcode.txt)¨¨*
+
 ## Introduction
 - What the system does:
 The system allows users to select their preferred mode of transportation, choose a departure
@@ -25,7 +24,6 @@ Help a user understand what their transportation alternatives are.
 ## How to get started  
  
 ### Prerequisites 
-
 - LILYGO T4 S3 with ESP32-S3 processor 
    - *Visit [LilyGo-AMOLED-Series GitHub](https://github.com/Xinyuan-LilyGO/LilyGo-AMOLED-Series) and [LILYGO® T4 S3](https://lilygo.cc/products/t4-s3) for more information.*
 - USB-C cable to bring power and connection to the device 
@@ -38,7 +36,6 @@ Help a user understand what their transportation alternatives are.
 Supplied firmware already includes Micropython and LVGL 
 
 ### Installation 
-
 1. Install Visual Studio Code 
    * Visit [Visual Studio Code's website](https://code.visualstudio.com/download) and download the latest version or use the package manager of your system. 
    * Run `Visual Studio Code` and follow the steps. 
@@ -140,7 +137,7 @@ Saved setting survives restart and boot up on the saved settings.
 
 ### Wi-Fi does not connect 
 - Check the network name and password in `project/secrets.py`. 
-- Use a supported network or phone hotspot. 
+- Use a supported network or hotspot. 
 - Flash the Python application again after changing the credentials. 
 
 ### Departure data is not available 
