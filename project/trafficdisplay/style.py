@@ -4,6 +4,8 @@ from .colors import Colors
 
 
 class Style:
+    """Manages and initializes shared LVGL styles."""
+
     TILEVIEW_TRAFFIC_DISPLAY: lv.style_t = None
     SCROLLBAR_TRANSPARENT: lv.style_t = None
     LABEL_HEADING: lv.style_t = None
