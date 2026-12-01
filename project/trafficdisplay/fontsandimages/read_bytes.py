@@ -1,6 +1,11 @@
 import os
 os.chdir("fonts")
 def read_bytes_write_to(filepath: str):
+    """
+    read_bytes_write_to is a function, which was used to read bin files into
+    binary strings to be used within main_simulator.py for fonts, icons and
+    images.
+    """
     with open(filepath, "rb") as reader:
         binary = reader.read()
 
