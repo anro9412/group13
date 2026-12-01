@@ -1,4 +1,13 @@
+"""
+main_simulator.py contains code that is designed to work with the LVGL Online
+Simulator which can be found at URL:
+```
+    https://sim.lvgl.io/v9.0/micropython/ports/webassembly/index.html
+```
 
+The simulator was used continuously during the refactoring process and
+development for an easier collaboration together.
+"""
 # Initialize
 
 from display_driver_utils import driver
